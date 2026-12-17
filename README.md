@@ -51,3 +51,17 @@ apt-cache policy virtualbox-7.2
 sudo apt install -y virtualbox-7.2
 VBoxManage --version
 
+
+## Vagrant
+
+sudo usermod -aG vboxusers iot
+wget -O- https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(. /etc/os-release && echo $VERSION_CODENAME) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
+sudo apt update
+apt-cache policy vagrant
+
+
+sudo apt install -y vagrant
+vagrant --version
+
+
