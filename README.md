@@ -24,3 +24,30 @@ ssh-keygen -t ed25519 -C "host-to-vm" -f ~/.ssh/id_ed25519_vm
 ssh-copy-id -i ~/.ssh/id_ed25519_vm.pub -p 2222 iot@127.0.0.1
 ssh -i ~/.ssh/id_ed25519_vm -p 2222 iot@127.0.0.1
 
+
+## 4
+
+cat /etc/os-release | head -3
+whoami
+grep -c -E 'vmx|svm' /proc/cpuinfo
+
+
+sudo apt update
+sudo apt full-upgrade -y
+sudo apt install -y git curl wget gnupg ca-certificates openssh-server build-essential dkms linux-headers-amd64
+sudo reboot
+
+  ~ ssh -i ~/.ssh/id_ed25519_vm -p 2222 iot@127.0.0.1 
+
+
+
+sudo apt update
+wget -O- https://www.virtualbox.org/download/oracle_vbox_2016.asc | sudo gpg --dearmor -o /usr/share/keyrings/oracle-virtualbox-2016.gpg
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/oracle-virtualbox-2016.gpg] https://download.virtualbox.org/virtualbox/debian trixie contrib" | sudo tee /etc/apt/sources.list.d/virtualbox.list
+sudo apt update
+apt-cache policy virtualbox-7.2
+
+
+sudo apt install -y virtualbox-7.2
+VBoxManage --version
+
