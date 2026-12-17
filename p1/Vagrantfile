@@ -1,0 +1,26 @@
+# -*- mode: ruby -*-
+Vagrant.configure("2") do |config|
+  config.vm.box = "bento/debian-13"
+  config.vm.box_check_update = false
+  config.vm.synced_folder ".", "/vagrant"
+
+  config.vm.define "iotS" do |server|
+    server.vm.hostname = "iotS"
+    server.vm.network "private_network", ip: "192.168.56.110"
+    server.vm.provider "virtualbox" do |vb|
+      vb.name = "iotS"
+      vb.memory = 1024
+      vb.cpus = 1
+    end
+  end
+
+  config.vm.define "iotSW" do |worker|
+    worker.vm.hostname = "iotSW"
+    worker.vm.network "private_network", ip: "192.168.56.111"
+    worker.vm.provider "virtualbox" do |vb|
+      vb.name = "iotSW"
+      vb.memory = 1024
+      vb.cpus = 1
+    end
+  end
+end
